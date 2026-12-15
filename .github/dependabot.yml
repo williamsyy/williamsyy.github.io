@@ -1,0 +1,53 @@
+# Dependabot keeps the build toolchain current. Security updates are a separate
+# setting (Settings -> Code security -> Dependabot security updates) and are
+# already enabled; this file adds routine version updates on top of them.
+#
+# Minor and patch bumps are grouped into one pull request per ecosystem per week
+# so routine maintenance stays a single review. Major bumps are deliberately left
+# ungrouped, since each one needs reading.
+#
+# Not covered, because neither pins a version Dependabot could raise:
+#   Dockerfile        FROM ruby:latest
+#   requirements.txt  nbconvert
+
+version: 2
+
+updates:
+  - package-ecosystem: bundler
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      bundler:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      npm:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      actions:
+        patterns:
+          - "*"
